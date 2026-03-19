@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SyncIndicator } from './components/sync-indicator/sync-indicator';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, SyncIndicator],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

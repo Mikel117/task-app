@@ -1,0 +1,41 @@
+<div class="sync-indicator" [class.sync-indicator--error]="syncService.status() === 'error'">
+  <div class="sync-indicator__status">
+    @switch (syncService.status()) {
+      @case ('idle') {
+        @if (syncService.pendingCount() > 0) {
+          <span class="sync-indicator__icon sync-indicator__icon--pending">⏳</span>
+          <span>{{ syncService.pendingCount() }} sin sincronizar</span>
+        } @else {
+          <span class="sync-indicator__icon sync-indicator__icon--ok">✅</span>
+          <span>Todo sincronizado</span>
+        }
+      }
+      @case ('syncing') {
+        <span class="sync-indicator__icon sync-indicator__icon--syncing">🔄</span>
+        <span>Sincronizando...</span>
+      }
+      @case ('error') {
+        <span class="sync-indicator__icon sync-indicator__icon--error">❌</span>
+        <span>Error: {{ syncService.lastError() }}</span>
+      }
+    }
+  </div>
+
+  <div class="sync-indicator__actions">
+    @if (syncService.lastSyncedAt()) {
+      <span class="sync-indicator__time">
+        Última sync: {{ syncService.lastSyncedAt() | date:'HH:mm:ss' }}
+      </span>
+    }
+
+    @if (syncService.pendingCount() > 0 || syncService.status() === 'error') {
+      <button
+        class="btn btn--secondary btn--sm"
+        (click)="onSync()"
+        [disabled]="syncService.status() === 'syncing'"
+      >
+        🔄 Sincronizar
+      </button>
+    }
+  </div>
+</div>
