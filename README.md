@@ -1,59 +1,69 @@
-# TaskApp
+# Task App — TODO List MVP
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+SPA de gestión de tareas construida con **Angular 21** y **Signals** como prueba técnica frontend.
 
-## Development server
+## Requisitos previos
 
-To start a local development server, run:
+- Node.js ≥ 20
+- Yarn 1.x (`npm i -g yarn`)
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Instalación
 
 ```bash
-ng generate component component-name
+yarn install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Desarrollo
 
 ```bash
-ng generate --help
+yarn start
 ```
 
-## Building
+Abre `http://localhost:4200`. La app recarga automáticamente al modificar archivos.
 
-To build the project run:
+## Tests
 
 ```bash
-ng build
+yarn test            # watch mode
+yarn ng test --no-watch  # ejecución única (CI)
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Runner: **Vitest 4** vía `@angular/build:unit-test`.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Build de producción
 
 ```bash
-ng test
+yarn build
 ```
 
-## Running end-to-end tests
+Artefactos en `dist/`.
 
-For end-to-end (e2e) testing, run:
+## Estructura del proyecto
 
-```bash
-ng e2e
+```
+src/app/
+├── models/          # Task interface, DTOs, enums
+├── services/        # TaskService, StorageService, ApiService, SyncService
+├── components/
+│   ├── task-list/       # Vista principal con filtros
+│   ├── task-card/       # Tarjeta de tarea individual
+│   ├── task-form/       # Formulario crear/editar
+│   ├── task-filters/    # Barra de filtros y ordenamiento
+│   ├── confirm-dialog/  # Diálogo de confirmación reutilizable
+│   └── sync-indicator/  # Indicador de estado de sincronización
+├── app.ts           # Componente raíz
+└── app.routes.ts    # Rutas (lazy loading)
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Funcionalidades
 
-## Additional Resources
+- CRUD completo de tareas (título, descripción, prioridad, etiquetas, fecha límite, estado)
+- Filtrado por estado, prioridad, etiquetas y búsqueda de texto
+- Ordenamiento por fecha de creación, límite o prioridad
+- Persistencia offline con localStorage
+- Sincronización simulada con API remota (optimistic UI)
+- Indicador visual de estado de sincronización con reintentos manuales
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Decisiones técnicas
+
+Ver [DECISIONS.md](DECISIONS.md) para las decisiones de arquitectura y riesgos identificados.
