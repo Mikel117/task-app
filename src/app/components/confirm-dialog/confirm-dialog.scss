@@ -1,0 +1,46 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+
+.dialog {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+  }
+
+  &__message {
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+.btn--danger-fill {
+  background: var(--danger) !important;
+  color: white !important;
+
+  &:hover {
+    background: var(--danger-hover) !important;
+  }
+}

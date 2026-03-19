@@ -78,4 +78,14 @@
       </div>
     }
   }
+
+  @if (taskToDelete()) {
+    <app-confirm-dialog
+      title="Eliminar tarea"
+      [message]="deleteMessage()"
+      confirmLabel="Eliminar"
+      (confirm)="onConfirmDelete()"
+      (cancel)="onCancelDelete()"
+    />
+  }
 </section>

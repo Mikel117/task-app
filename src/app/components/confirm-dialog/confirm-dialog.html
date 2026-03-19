@@ -1,0 +1,10 @@
+<div class="dialog-overlay" (click)="onCancel()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <h3 class="dialog__title">{{ title() }}</h3>
+    <p class="dialog__message">{{ message() }}</p>
+    <div class="dialog__actions">
+      <button class="btn btn--secondary" (click)="onCancel()">{{ cancelLabel() }}</button>
+      <button class="btn btn--primary btn--danger-fill" (click)="onConfirm()">{{ confirmLabel() }}</button>
+    </div>
+  </div>
+</div>
