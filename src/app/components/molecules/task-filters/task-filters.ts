@@ -1,6 +1,6 @@
 import { Component, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TaskPriority, TaskStatus } from '../../models/task.model';
+import { TaskPriority, TaskStatus } from '../../../models/task.model';
 
 export interface TaskFilters {
   status: TaskStatus | 'all';

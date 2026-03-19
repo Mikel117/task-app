@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ComponentRef } from '@angular/core';
 import { TaskForm } from './task-form';
-import { Task, CreateTaskDto, UpdateTaskDto } from '../../models/task.model';
+import { Task, CreateTaskDto, UpdateTaskDto } from '../../../models/task.model';
 
 const mockTask: Task = {
   id: '1',

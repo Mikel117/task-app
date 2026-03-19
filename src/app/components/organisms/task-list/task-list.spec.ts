@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TaskList } from './task-list';
-import { TaskService } from '../../services/task.service';
-import { SyncService } from '../../services/sync.service';
+import { TaskService } from '../../../services/task.service';
+import { SyncService } from '../../../services/sync.service';
 import { signal } from '@angular/core';
-import { Task } from '../../models/task.model';
+import { Task } from '../../../models/task.model';
 
 const makeTasks = (): Task[] => [
   {

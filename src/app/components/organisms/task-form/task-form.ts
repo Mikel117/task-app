@@ -1,6 +1,6 @@
 import { Component, inject, input, output, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Task, CreateTaskDto, UpdateTaskDto, TaskStatus } from '../../models/task.model';
+import { Task, CreateTaskDto, UpdateTaskDto, TaskStatus } from '../../../models/task.model';
 
 @Component({
   selector: 'app-task-form',

@@ -42,17 +42,20 @@ Artefactos en `dist/`.
 
 ```
 src/app/
-├── models/          # Task interface, DTOs, enums
-├── services/        # TaskService, StorageService, ApiService, SyncService
-├── components/
-│   ├── task-list/       # Vista principal con filtros
-│   ├── task-card/       # Tarjeta de tarea individual
-│   ├── task-form/       # Formulario crear/editar
-│   ├── task-filters/    # Barra de filtros y ordenamiento
-│   ├── confirm-dialog/  # Diálogo de confirmación reutilizable
-│   └── sync-indicator/  # Indicador de estado de sincronización
-├── app.ts           # Componente raíz
-└── app.routes.ts    # Rutas (lazy loading)
+├── models/              # Task interface, DTOs, enums
+├── services/            # TaskService, StorageService, ApiService, SyncService
+├── components/          # Atomic Design
+│   ├── atoms/               # Elementos UI básicos (extensible)
+│   ├── molecules/           # Combinaciones funcionales
+│   │   ├── task-card/           # Tarjeta de tarea individual
+│   │   ├── task-filters/        # Barra de filtros y ordenamiento
+│   │   ├── confirm-dialog/      # Diálogo de confirmación reutilizable
+│   │   └── sync-indicator/      # Indicador de estado de sincronización
+│   └── organisms/           # Secciones complejas
+│       ├── task-form/           # Formulario crear/editar
+│       └── task-list/           # Vista principal con filtros
+├── app.ts               # Componente raíz
+└── app.routes.ts        # Rutas (lazy loading)
 ```
 
 ## Funcionalidades

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SyncIndicator } from './sync-indicator';
-import { SyncService } from '../../services/sync.service';
+import { SyncService } from '../../../services/sync.service';
 import { signal } from '@angular/core';
 
 describe('SyncIndicator', () => {

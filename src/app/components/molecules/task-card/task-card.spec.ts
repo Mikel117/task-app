@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ComponentRef } from '@angular/core';
 import { TaskCard } from './task-card';
-import { Task } from '../../models/task.model';
+import { Task } from '../../../models/task.model';
 
 const mockTask: Task = {
   id: '1',

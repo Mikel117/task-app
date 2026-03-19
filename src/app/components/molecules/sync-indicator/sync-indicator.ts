@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { SyncService } from '../../services/sync.service';
+import { SyncService } from '../../../services/sync.service';
 
 @Component({
   selector: 'app-sync-indicator',

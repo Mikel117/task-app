@@ -29,3 +29,13 @@ La estrategia es *optimistic update*: los cambios se aplican inmediatamente en e
 1. **Resolución de conflictos:** actualmente no existe. Si dos dispositivos editan la misma tarea offline, la última escritura gana. En producción se necesitaría un mecanismo de *last-write-wins* con timestamps del servidor o CRDTs.
 
 2. **Pérdida de datos en localStorage:** si el usuario limpia datos del navegador, pierde todo lo no sincronizado. Mitigación: sincronizar de forma más agresiva y/o usar Service Workers con cache de respaldo.
+
+## Arquitectura de componentes — Atomic Design
+
+Los componentes se organizan siguiendo el patrón Atomic Design en tres niveles:
+
+- **Atoms:** elementos UI básicos reutilizables (botones, inputs). Carpeta reservada para futuras extracciones cuando la app crezca.
+- **Molecules:** combinaciones funcionales con una responsabilidad clara y sin dependencia de servicios de dominio (excepto presentación). Ejemplos: `TaskCard`, `ConfirmDialog`, `TaskFilters`, `SyncIndicator`.
+- **Organisms:** secciones complejas que componen múltiples moléculas e inyectan servicios de negocio. Ejemplos: `TaskList` (vista principal), `TaskForm` (formulario con validación).
+
+Esta jerarquía facilita la escalabilidad: añadir un nuevo componente simple va a `molecules/`, y una nueva vista o sección compleja a `organisms/`.

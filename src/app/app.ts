@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SyncIndicator } from './components/sync-indicator/sync-indicator';
+import { SyncIndicator } from './components/molecules/sync-indicator/sync-indicator';
 
 @Component({
   selector: 'app-root',

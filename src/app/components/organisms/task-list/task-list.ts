@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { TaskService } from '../../services/task.service';
-import { SyncService } from '../../services/sync.service';
-import { TaskCard } from '../task-card/task-card';
+import { TaskService } from '../../../services/task.service';
+import { SyncService } from '../../../services/sync.service';
+import { TaskCard } from '../../molecules/task-card/task-card';
 import { TaskForm } from '../task-form/task-form';
-import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
-import { TaskFiltersComponent, TaskFilters, DEFAULT_FILTERS } from '../task-filters/task-filters';
-import { CreateTaskDto, Task, TaskPriority, TaskStatus, UpdateTaskDto } from '../../models/task.model';
+import { ConfirmDialog } from '../../molecules/confirm-dialog/confirm-dialog';
+import { TaskFiltersComponent, TaskFilters, DEFAULT_FILTERS } from '../../molecules/task-filters/task-filters';
+import { CreateTaskDto, Task, TaskPriority, TaskStatus, UpdateTaskDto } from '../../../models/task.model';
 
 @Component({
   selector: 'app-task-list',
