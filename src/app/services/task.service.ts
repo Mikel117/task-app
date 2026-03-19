@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import {
   CreateTaskDto,
   Task,
@@ -6,10 +6,18 @@ import {
   TaskStatus,
   UpdateTaskDto,
 } from '../models/task.model';
+import { StorageService } from './storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-  private readonly _tasks = signal<Task[]>([]);
+  private readonly storage = inject(StorageService);
+  private readonly _tasks = signal<Task[]>(this.storage.load());
+
+  constructor() {
+    effect(() => {
+      this.storage.save(this._tasks());
+    });
+  }
 
   readonly tasks = this._tasks.asReadonly();
 
