@@ -1,0 +1,43 @@
+<article class="task-card" [class]="priorityClass()" [class.task-card--done]="isDone()">
+  <header class="task-card__header">
+    <button
+      class="task-card__toggle"
+      (click)="onToggle()"
+      [attr.aria-label]="isDone() ? 'Reabrir tarea' : 'Completar tarea'"
+    >
+      <span class="task-card__checkbox" [class.task-card__checkbox--checked]="isDone()">
+        @if (isDone()) { ✓ }
+      </span>
+    </button>
+    <div class="task-card__title-group">
+      <h3 class="task-card__title">{{ task().title }}</h3>
+      @if (task().dueDate) {
+        <time class="task-card__due" [attr.datetime]="task().dueDate">
+          📅 {{ task().dueDate }}
+        </time>
+      }
+    </div>
+    <div class="task-card__actions">
+      <button class="btn btn--icon" (click)="onEdit()" aria-label="Editar tarea">✏️</button>
+      <button class="btn btn--icon btn--danger" (click)="onRemove()" aria-label="Eliminar tarea">🗑️</button>
+    </div>
+  </header>
+
+  @if (task().description) {
+    <p class="task-card__desc">{{ task().description }}</p>
+  }
+
+  <footer class="task-card__footer">
+    <div class="task-card__tags">
+      @for (tag of task().tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+    <div class="task-card__meta">
+      <span class="badge badge--{{ task().priority }}">{{ task().priority }}</span>
+      @if (!task().synced) {
+        <span class="badge badge--sync" title="Pendiente de sincronizar">⏳</span>
+      }
+    </div>
+  </footer>
+</article>

@@ -1,0 +1,73 @@
+<section class="task-list">
+  <header class="task-list__header">
+    <h1>📋 Mis Tareas</h1>
+    <button class="btn btn--primary" (click)="onAddNew()">+ Nueva tarea</button>
+  </header>
+
+  @if (taskService.tasks().length === 0) {
+    <div class="task-list__empty">
+      <p>No hay tareas todavía.</p>
+      <p>Crea tu primera tarea con el botón de arriba.</p>
+    </div>
+  } @else {
+    <!-- Pending -->
+    @if (taskService.pendingTasks().length > 0) {
+      <div class="task-list__group">
+        <h2 class="task-list__group-title">
+          🔵 Pendientes
+          <span class="task-list__count">{{ taskService.pendingTasks().length }}</span>
+        </h2>
+        <div class="task-list__cards">
+          @for (task of taskService.pendingTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (toggle)="onToggle($event)"
+              (edit)="onEdit($event)"
+              (remove)="onRemove($event)"
+            />
+          }
+        </div>
+      </div>
+    }
+
+    <!-- In Progress -->
+    @if (taskService.inProgressTasks().length > 0) {
+      <div class="task-list__group">
+        <h2 class="task-list__group-title">
+          🟡 En progreso
+          <span class="task-list__count">{{ taskService.inProgressTasks().length }}</span>
+        </h2>
+        <div class="task-list__cards">
+          @for (task of taskService.inProgressTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (toggle)="onToggle($event)"
+              (edit)="onEdit($event)"
+              (remove)="onRemove($event)"
+            />
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Done -->
+    @if (taskService.doneTasks().length > 0) {
+      <div class="task-list__group">
+        <h2 class="task-list__group-title">
+          🟢 Completadas
+          <span class="task-list__count">{{ taskService.doneTasks().length }}</span>
+        </h2>
+        <div class="task-list__cards">
+          @for (task of taskService.doneTasks(); track task.id) {
+            <app-task-card
+              [task]="task"
+              (toggle)="onToggle($event)"
+              (edit)="onEdit($event)"
+              (remove)="onRemove($event)"
+            />
+          }
+        </div>
+      </div>
+    }
+  }
+</section>
