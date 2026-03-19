@@ -1,0 +1,54 @@
+<div class="task-filters">
+  <div class="task-filters__search">
+    <input
+      type="text"
+      placeholder="🔍 Buscar tareas..."
+      [ngModel]="filters().search"
+      (ngModelChange)="filters.set({ ...filters(), search: $event })"
+    />
+  </div>
+
+  <div class="task-filters__selects">
+    <select
+      [ngModel]="filters().status"
+      (ngModelChange)="filters.set({ ...filters(), status: $event })"
+    >
+      <option value="all">Todos los estados</option>
+      <option value="pending">Pendiente</option>
+      <option value="in-progress">En progreso</option>
+      <option value="done">Completada</option>
+    </select>
+
+    <select
+      [ngModel]="filters().priority"
+      (ngModelChange)="filters.set({ ...filters(), priority: $event })"
+    >
+      <option value="all">Todas las prioridades</option>
+      <option value="high">🔴 Alta</option>
+      <option value="medium">🟡 Media</option>
+      <option value="low">🟢 Baja</option>
+    </select>
+
+    <select
+      [ngModel]="filters().sortBy"
+      (ngModelChange)="filters.set({ ...filters(), sortBy: $event })"
+    >
+      <option value="createdAt">Más recientes</option>
+      <option value="dueDate">Fecha límite</option>
+      <option value="priority">Prioridad</option>
+    </select>
+
+    <input
+      type="text"
+      placeholder="Filtrar por etiqueta..."
+      [ngModel]="filters().tag"
+      (ngModelChange)="filters.set({ ...filters(), tag: $event })"
+    />
+  </div>
+
+  @if (hasActiveFilters) {
+    <button class="btn btn--secondary task-filters__clear" (click)="onClear()">
+      ✕ Limpiar filtros
+    </button>
+  }
+</div>

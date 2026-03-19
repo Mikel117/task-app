@@ -12,21 +12,27 @@
     />
   }
 
+  <app-task-filters [(filters)]="filters" />
+
   @if (taskService.tasks().length === 0) {
     <div class="task-list__empty">
       <p>No hay tareas todavía.</p>
       <p>Crea tu primera tarea con el botón de arriba.</p>
     </div>
+  } @else if (filteredTasks().length === 0) {
+    <div class="task-list__empty">
+      <p>No se encontraron tareas con los filtros actuales.</p>
+    </div>
   } @else {
     <!-- Pending -->
-    @if (taskService.pendingTasks().length > 0) {
+    @if (filteredPending().length > 0) {
       <div class="task-list__group">
         <h2 class="task-list__group-title">
-          🔵 Pendientes
-          <span class="task-list__count">{{ taskService.pendingTasks().length }}</span>
+          🟢 Pendientes
+          <span class="task-list__count">{{ filteredPending().length }}</span>
         </h2>
         <div class="task-list__cards">
-          @for (task of taskService.pendingTasks(); track task.id) {
+          @for (task of filteredPending(); track task.id) {
             <app-task-card
               [task]="task"
               (toggle)="onToggle($event)"
@@ -39,14 +45,14 @@
     }
 
     <!-- In Progress -->
-    @if (taskService.inProgressTasks().length > 0) {
+    @if (filteredInProgress().length > 0) {
       <div class="task-list__group">
         <h2 class="task-list__group-title">
           🟡 En progreso
-          <span class="task-list__count">{{ taskService.inProgressTasks().length }}</span>
+          <span class="task-list__count">{{ filteredInProgress().length }}</span>
         </h2>
         <div class="task-list__cards">
-          @for (task of taskService.inProgressTasks(); track task.id) {
+          @for (task of filteredInProgress(); track task.id) {
             <app-task-card
               [task]="task"
               (toggle)="onToggle($event)"
@@ -59,14 +65,14 @@
     }
 
     <!-- Done -->
-    @if (taskService.doneTasks().length > 0) {
+    @if (filteredDone().length > 0) {
       <div class="task-list__group">
         <h2 class="task-list__group-title">
           🟢 Completadas
-          <span class="task-list__count">{{ taskService.doneTasks().length }}</span>
+          <span class="task-list__count">{{ filteredDone().length }}</span>
         </h2>
         <div class="task-list__cards">
-          @for (task of taskService.doneTasks(); track task.id) {
+          @for (task of filteredDone(); track task.id) {
             <app-task-card
               [task]="task"
               (toggle)="onToggle($event)"
