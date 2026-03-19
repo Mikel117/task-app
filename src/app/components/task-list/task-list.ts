@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { TaskService } from '../../services/task.service';
 import { SyncService } from '../../services/sync.service';
 import { TaskCard } from '../task-card/task-card';
-import { Task, TaskStatus } from '../../models/task.model';
+import { TaskForm } from '../task-form/task-form';
+import { CreateTaskDto, Task, TaskStatus, UpdateTaskDto } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-list',
-  imports: [TaskCard],
+  imports: [TaskCard, TaskForm],
   templateUrl: './task-list.html',
   styleUrl: './task-list.scss',
 })
@@ -37,5 +38,24 @@ export class TaskList {
   onAddNew(): void {
     this.editingTask.set(null);
     this.showForm.set(true);
+  }
+
+  onSave(event: { dto: CreateTaskDto | UpdateTaskDto; id?: string }): void {
+    if (event.id) {
+      const updated = this.taskService.update(event.id, event.dto as UpdateTaskDto);
+      if (updated) {
+        this.syncService.syncOne(updated);
+      }
+    } else {
+      const created = this.taskService.create(event.dto as CreateTaskDto);
+      this.syncService.syncOne(created);
+    }
+    this.showForm.set(false);
+    this.editingTask.set(null);
+  }
+
+  onCancelForm(): void {
+    this.showForm.set(false);
+    this.editingTask.set(null);
   }
 }

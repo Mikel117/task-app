@@ -4,6 +4,14 @@
     <button class="btn btn--primary" (click)="onAddNew()">+ Nueva tarea</button>
   </header>
 
+  @if (showForm()) {
+    <app-task-form
+      [task]="editingTask()"
+      (save)="onSave($event)"
+      (cancel)="onCancelForm()"
+    />
+  }
+
   @if (taskService.tasks().length === 0) {
     <div class="task-list__empty">
       <p>No hay tareas todavía.</p>

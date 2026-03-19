@@ -1,0 +1,82 @@
+<div class="form-overlay" (click)="onCancel()">
+  <form
+    class="task-form"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    (click)="$event.stopPropagation()"
+  >
+    <h2 class="task-form__title">{{ isEditing() ? 'Editar tarea' : 'Nueva tarea' }}</h2>
+
+    <div class="form-field">
+      <label for="title">Título *</label>
+      <input id="title" formControlName="title" placeholder="¿Qué necesitas hacer?" />
+      @if (form.controls.title.touched && form.controls.title.errors) {
+        <span class="form-error">
+          @if (form.controls.title.errors['required']) {
+            El título es obligatorio
+          } @else if (form.controls.title.errors['minlength']) {
+            Mínimo 2 caracteres
+          } @else if (form.controls.title.errors['maxlength']) {
+            Máximo 100 caracteres
+          }
+        </span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="description">Descripción</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="3"
+        placeholder="Descripción breve (opcional)"
+      ></textarea>
+      @if (form.controls.description.touched && form.controls.description.errors) {
+        <span class="form-error">Máximo 300 caracteres</span>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="priority">Prioridad</label>
+        <select id="priority" formControlName="priority">
+          <option value="low">🟢 Baja</option>
+          <option value="medium">🟡 Media</option>
+          <option value="high">🔴 Alta</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="dueDate">Fecha límite</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+      </div>
+    </div>
+
+    @if (isEditing()) {
+      <div class="form-field">
+        <label for="status">Estado</label>
+        <select id="status" formControlName="status">
+          <option value="pending">Pendiente</option>
+          <option value="in-progress">En progreso</option>
+          <option value="done">Completada</option>
+        </select>
+      </div>
+    }
+
+    <div class="form-field">
+      <label for="tags">Etiquetas</label>
+      <input
+        id="tags"
+        formControlName="tags"
+        placeholder="Separadas por coma: trabajo, urgente"
+      />
+    </div>
+
+    <div class="task-form__actions">
+      <button type="button" class="btn btn--secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn--primary">
+        {{ isEditing() ? 'Guardar cambios' : 'Crear tarea' }}
+      </button>
+    </div>
+  </form>
+</div>
